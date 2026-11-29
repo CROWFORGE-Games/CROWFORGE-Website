@@ -114,8 +114,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 .nav-links{display:flex;gap:2.2rem;list-style:none}
 .nav-links a{font-family:"Raleway",sans-serif;font-size:.8rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--text-dim);text-decoration:none;transition:color .2s}
 .nav-links a:hover{color:var(--silver-bright)}
-.nav-cta{font-family:"Raleway",sans-serif;font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:.55rem 1.8rem;border:1px solid var(--silver);color:var(--silver);text-decoration:none;transition:all .25s}
-.nav-cta:hover{background:var(--silver);color:var(--black)}
 .nav-right{display:flex;align-items:center}
 
 /* HERO */
@@ -466,8 +464,7 @@ footer{background:var(--black);border-top:1px solid var(--border);padding:5rem;d
 }
 @media(max-width:640px){
   nav{padding:0 1rem}
-  .nav-cta{padding:.5rem 1rem}
-  .hero-banner-wrap{width:100%;margin:0 auto .85rem}
+    .hero-banner-wrap{width:100%;margin:0 auto .85rem}
   .features-grid{grid-template-columns:1fr}
   footer{grid-template-columns:1fr}
   .hero-banner-img{width:100%;height:auto;display:block;margin:-6% 0 -8%}
@@ -524,10 +521,8 @@ footer{background:var(--black);border-top:1px solid var(--border);padding:5rem;d
     <li><a href="#features" data-en="Features" data-de="Features">Features</a></li>
     <li><a href="#steam-updates" data-en="Updates" data-de="Updates">Updates</a></li>
     <li><a href="#studio" data-en="Studio" data-de="Studio">Studio</a></li>
-    <li><a href="services.html" data-en="Services" data-de="Dienstleistungen">Services</a></li>
   </ul>
     <div class="nav-right">
-    <a href="services.html" class="nav-cta">Website Services</a>
     <div class="lang-switch">
       <button class="lang-btn active" onclick="setLang('en')" id="btn-en">EN</button>
       <span class="lang-sep">|</span>
@@ -586,14 +581,14 @@ footer{background:var(--black);border-top:1px solid var(--border);padding:5rem;d
           <img src="Tavern920x430.png" class="game-media-img" alt="Tavern Legends key art" loading="lazy" decoding="async">
         </div>
         <div class="game-tags">
-          <span class="gtag gold">Early Access</span>
+          <span class="gtag gold">Full Release</span>
           <span class="gtag">Simulation</span>
           <span class="gtag">Medieval</span>
           <span class="gtag">First-Person</span>
         </div>
         <h3 class="game-name">Tavern Legends</h3>
         <p class="game-body">Build and run your own medieval tavern. Cook meals, brew drinks, design every room, hire and manage staff, serve unique guests, handle fights and chaos, and grow from a humble innkeeper into a tavern legend. This game has a Twitch Integration!</p>
-        <div class="game-meta">Steam &nbsp;&middot;&nbsp; <span>Very Positive Reviews</span> &nbsp;&middot;&nbsp; Early Access since July 2025</div>
+        <div class="game-meta">Steam &nbsp;&middot;&nbsp; <span>Very Positive Reviews</span> &nbsp;&middot;&nbsp; Full Release since July 2026</div>
         <div class="game-btns">
           <a href="https://store.steampowered.com/app/3160880/Tavern_Legends/" target="_blank" class="steam-brand-btn" style="font-size:.7rem;padding:.75rem 1.35rem;">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.23 5.41a5.61 5.61 0 0 0-5.6 5.53v.24l-4.9 3.47a3.45 3.45 0 1 0 1.1 2.54v-.16l4.98-3.55c.72.42 1.56.66 2.48.66a5.62 5.62 0 1 0 1.94-10.73Zm-12 14.33a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5Zm12-7.3a3.92 3.92 0 1 1 0-7.84 3.92 3.92 0 0 1 0 7.84Zm-1.06-6.1a2.21 2.21 0 1 0 0 4.42 2.21 2.21 0 0 0 0-4.42Zm0 2.73a.52.52 0 1 1 0-1.03.52.52 0 0 1 0 1.03Z"/></svg>
@@ -759,6 +754,7 @@ footer{background:var(--black);border-top:1px solid var(--border);padding:5rem;d
     </div>
     <div class="timeline" id="updates-timeline">
       <div class="timeline-track"></div>
+      <div class="tl-entry major"><div class="tl-left"><span class="tl-date">Jul 17, 2026</span><span class="tl-ver">1.0</span></div><div class="tl-right"><div class="tl-title">Full Release <span class="tl-badge launch">Release</span></div><div class="tl-desc"><ul><li>Tavern Legends leaves Early Access</li><li>Full version available on Steam</li></ul><a href="https://store.steampowered.com/app/3160880/Tavern_Legends/" target="_blank">View on Steam &rarr;</a></div></div></div>
       <div class="tl-entry"><div class="tl-left"><span class="tl-date">Early 2026</span><span class="tl-ver">V0.02.29</span></div><div class="tl-right"><div class="tl-title">Balance &amp; Quality of Life <span class="tl-badge patch">Patch</span></div><div class="tl-desc"><ul><li>Magic gold tips no longer scale above Tavern Level 20</li><li>Table cloths correctly adapt to barrel tables</li><li>Workers wait for all guests to leave before closing</li><li>Bank gold capped at 100,000 Gold maximum</li></ul></div></div></div>
       <div class="tl-entry major"><div class="tl-left"><span class="tl-date">Jan 2, 2026</span><span class="tl-ver">V0.02.15</span></div><div class="tl-right"><div class="tl-title">Brewery Update <span class="tl-badge major">Major</span></div><div class="tl-desc"><ul><li>Full brewing system &mdash; craft your own beer from scratch</li><li>New cellar area unlocked from Level 7 via trapdoor</li><li>Brewing kettles and fermentation vats connected via pipes</li><li>Ingredients influence alcohol content and final price</li></ul></div></div></div>
       <div class="tl-entry major"><div class="tl-left"><span class="tl-date">Nov 21, 2025</span><span class="tl-ver">V0.02.00</span></div><div class="tl-right"><div class="tl-title">Twitch Integration <span class="tl-badge major">Major</span></div><div class="tl-desc"><ul><li>Twitch Integration added &mdash; viewers interact with the tavern live</li><li>Fixed reservation conflicts for round and bar tables</li><li>Multiple NPC stability improvements</li></ul></div></div></div>
@@ -790,7 +786,7 @@ footer{background:var(--black);border-top:1px solid var(--border);padding:5rem;d
       </div>
       <div class="studio-body">
         <p>CROWFORGE Games is an <em>independent one-person studio</em> based in Austria, founded in 2024. We build deeply immersive games set in historical worlds &mdash; crafted with precision, simulated with care, and shaped directly by the players who believe in them.</p>
-        <p>Our debut title, <em>Tavern Legends</em>, entered Steam Early Access in July 2025 and has earned <strong>Very Positive</strong> reviews from its growing community. Our second game, <em>Werewolf Hunter: Night of Horror</em>, is currently in active development.</p>
+        <p>Our debut title, <em>Tavern Legends</em>, launched in Steam Early Access in July 2025, left Early Access with its full release in July 2026 and has earned <strong>Very Positive</strong> reviews from its growing community. Our second game, <em>Werewolf Hunter: Night of Horror</em>, is currently in active development.</p>
         <p>As a solo operation, every update is hand-built and every piece of feedback is read personally. Your bug reports, feature ideas and community discussions directly determine what gets built next.</p>
         <div class="studio-contact">Contact &nbsp;&middot;&nbsp; <a href="mailto:contact@crowforge-games.com">contact@crowforge-games.com
 </a></div>
@@ -1353,7 +1349,6 @@ var translations = {
     navFeatures: 'Features',
     navUpdates: 'Updates',
     navStudio: 'Studio',
-    navCta: 'Website Services',
 
     gamesEyebrow: 'Our Games',
     gamesTitle: 'Two Worlds.<br>One Studio.',
@@ -1390,7 +1385,7 @@ var translations = {
     werewolfPrimaryBtn: 'Add to Wishlist',
     werewolfSecondaryBtn: 'Coming Soon',
 
-    tavernMeta: 'Steam &nbsp;&middot;&nbsp; <span>Early Access since July 2025</span> &nbsp;&middot;&nbsp; First-Person',
+    tavernMeta: 'Steam &nbsp;&middot;&nbsp; <span>Full Release since July 2026</span> &nbsp;&middot;&nbsp; First-Person',
     werewolfMeta: 'Steam &nbsp;&middot;&nbsp; <span>Add to Wishlist</span> &nbsp;&middot;&nbsp; Multiplayer Co-Op',
 
     statYear: 'Founded',
@@ -1399,7 +1394,7 @@ var translations = {
     statCountry: 'Independent Studio',
 
     studioP1: 'CROWFORGE Games is an <em>independent one-person studio</em> based in Austria, founded in 2024. We build deeply immersive games set in historical worlds &mdash; crafted with precision, simulated with care, and shaped directly by the players who believe in them.',
-    studioP2: 'Our debut title, <em>Tavern Legends</em>, entered Steam Early Access in July 2025 and has earned <strong>Very Positive</strong> reviews from its growing community. Our second game, <em>Werewolf Hunter: Night of Horror</em>, is currently in active development.',
+    studioP2: 'Our debut title, <em>Tavern Legends</em>, launched in Steam Early Access in July 2025, left Early Access with its full release in July 2026 and has earned <strong>Very Positive</strong> reviews from its growing community. Our second game, <em>Werewolf Hunter: Night of Horror</em>, is currently in active development.',
     studioP3: 'As a solo operation, every update is hand-built and every piece of feedback is read personally. Your bug reports, feature ideas and community discussions directly determine what gets built next.',
 
     feat1h: 'Living Medieval Town',
@@ -1434,7 +1429,6 @@ var translations = {
     navFeatures: 'Features',
     navUpdates: 'Updates',
     navStudio: 'Studio',
-    navCta: 'Website Services',
 
     gamesEyebrow: 'Unsere Spiele',
     gamesTitle: 'Zwei Welten.<br>Ein Studio.',
@@ -1471,7 +1465,7 @@ var translations = {
     werewolfPrimaryBtn: 'Zur Wunschliste',
     werewolfSecondaryBtn: 'Demn&auml;chst',
 
-    tavernMeta: 'Steam &nbsp;&middot;&nbsp; <span>Early Access seit Juli 2025</span> &nbsp;&middot;&nbsp; Ego-Perspektive',
+    tavernMeta: 'Steam &nbsp;&middot;&nbsp; <span>Vollversion seit Juli 2026</span> &nbsp;&middot;&nbsp; Ego-Perspektive',
     werewolfMeta: 'Steam &nbsp;&middot;&nbsp; <span>Zur Wunschliste</span> &nbsp;&middot;&nbsp; Koop-Multiplayer',
 
     statYear: 'Gegr&uuml;ndet',
@@ -1480,7 +1474,7 @@ var translations = {
     statCountry: 'Unabh&auml;ngiges Studio',
 
     studioP1: 'CROWFORGE Games ist ein <em>unabh&auml;ngiges Ein-Personen-Studio</em> aus &Ouml;sterreich, gegr&uuml;ndet 2024. Wir entwickeln tief immersive Spiele in historischen Welten &mdash; mit Pr&auml;zision gebaut, sorgf&auml;ltig simuliert und direkt durch die Spieler geformt.',
-    studioP2: 'Unser Erstlingstitel, <em>Tavern Legends</em>, ging im Juli 2025 auf Steam in den Early Access und hat von seiner wachsenden Community <strong>Sehr positive</strong> Bewertungen erhalten. Unser zweites Spiel, <em>Werewolf Hunter: Night of Horror</em>, befindet sich derzeit in aktiver Entwicklung.',
+    studioP2: 'Unser Erstlingstitel, <em>Tavern Legends</em>, startete im Juli 2025 im Steam Early Access, ist seit Juli 2026 als Vollversion erschienen und hat von seiner wachsenden Community <strong>Sehr positive</strong> Bewertungen erhalten. Unser zweites Spiel, <em>Werewolf Hunter: Night of Horror</em>, befindet sich derzeit in aktiver Entwicklung.',
     studioP3: 'Als Solo-Betrieb wird jedes Update von Hand gebaut und jedes Feedback pers&ouml;nlich gelesen. Eure Bug-Reports, Feature-Ideen und Community-Diskussionen bestimmen direkt, was als N&auml;chstes gebaut wird.',
 
     feat1h: 'Lebendige mittelalterliche Stadt',
@@ -1693,7 +1687,6 @@ function setLang(lang) {
   const t = translations[lang];
 
   setAllHtml('.nav-links a', [t.navGames, t.navFeatures, t.navUpdates, t.navStudio]);
-  setHtml('.nav-cta', t.navCta);
   setHtml('.hero-rule-mark', t.heroRule);
   setHtml('.hero-tagline', t.tagline);
 
