@@ -18,7 +18,8 @@ Game backend for CROWFORGE games on Cloud Run + Firestore. Separate Cloud Run se
 | POST | `/v1/games/{gameId}/auth/steam` | `X-Game-Key` | `{ticket, name?}` (hex from `GetAuthTicketForWebApi("crowforge-api")`) | `{token, expiresIn, steamId, name}` (token valid 1 h) |
 | POST | `/v1/games/{gameId}/leaderboards/{boardId}/scores` | `X-Game-Key`, optional `Authorization: Bearer <token>` | `{name, score, version}` | `{best, improved, rank}` (with token: stored under the SteamID, Steam name wins) |
 | POST | `/v1/games/{gameId}/tickets` | `X-Game-Key` | `{reporter, title, description, build, totalDays, taverns:[{type,name,level,workers}]}` | `{id, duplicate}` |
-| GET | `/v1/games/{gameId}/commands?player=` | `X-Game-Key` | – | `{commands:[{id,action,param,createdAt}], serverTime}` (active commands for that player; the game runs each id once) |
+| GET | `/v1/games/{gameId}/commands?player=` | `X-Game-Key` | – | `{commands:[{id,action,param,createdAt}], serverTime}` (active commands for that player that are not done yet) |
+| POST | `/v1/games/{gameId}/commands/{commandId}/done` | `X-Game-Key` | `{player}` | `{id, done, already}` (game ran the command; it is no longer handed out. Idempotent, 403 if player is not the target, 404 if unknown) |
 | POST | `/internal/sync` | Google ID token (allow-listed e-mail) | – | sync report |
 | GET | `/healthz` | none | – | `{ok:true}` |
 
@@ -44,7 +45,7 @@ games/{gameId}/tickets/{ticketId}                            sheet_* (from sheet
 games/{gameId}/counters/{counterId}/periods/{all|dYYYY-MM-DD|wYYYY-WW|mYYYY-MM}/entries/steam:{id}   value, name, slots{slotId: n}
 games/{gameId}/counterFlags/{auto}                           adds above the plausibility limit
 games/{gameId}/hiddenPlayers/{playerKey}                     written by the dashboard: entry id (steam:{id} or name:{name}) left out of every leaderboard and counter top list and of other players' ranks
-games/{gameId}/commands/{commandId}                          written by the dashboard: target (lowercase player name), action, param, createdAt, expiresAt
+games/{gameId}/commands/{commandId}                          written by the dashboard: target (lowercase player name), action, param, createdAt, expiresAt; status "done", doneAt, donePlayer set by the game
 games/{gameId}/sync/{name}                                   row hashes of the last sheet sync
 ```
 

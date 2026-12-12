@@ -210,7 +210,7 @@ async function createTicket(gameId, ticket) {
 
 // --- Remote commands ---------------------------------------------------------------------------
 // Written by the dashboard (games/{gameId}/commands), read by the game. A command stays active until
-// expiresAt; the game remembers which ids it already ran, so every command runs once per session.
+// expiresAt or until the game reports it done (POST .../commands/{id}/done), so every command runs once.
 
 const commandsCache = new Map();
 const COMMANDS_CACHE_MS = 3 * 1000;
@@ -221,7 +221,7 @@ async function activeCommands(gameId) {
   const snap = await commandsRef(gameId).where("expiresAt", ">", Timestamp.now()).get();
   const commands = snap.docs
     .map((doc) => ({ id: doc.id, ...doc.data() }))
-    .filter((c) => !c.deleted)
+    .filter((c) => !c.deleted && c.status !== "done")
     .map((c) => ({
       id: c.id,
       target: String(c.target || "").toLowerCase(),
@@ -240,6 +240,20 @@ async function getCommands(gameId, { player }) {
     .filter((c) => c.action && name && c.target === name)
     .map(({ id, action, param, createdAt }) => ({ id, action, param, createdAt }));
   return { commands, serverTime: new Date().toISOString() };
+}
+
+/** The game ran the command: never hand it out again. Idempotent; player must match the target if given. */
+async function markCommandDone(gameId, id, { player }) {
+  const ref = commandsRef(gameId).doc(id);
+  const snap = await ref.get();
+  if (!snap.exists) throw new ApiError(404, "Unknown command.");
+  const data = snap.data() || {};
+  const name = String(player || "").trim().toLowerCase();
+  if (name && String(data.target || "").toLowerCase() !== name) throw new ApiError(403, "Command belongs to another player.");
+  if (data.status === "done") return { id, done: true, already: true };
+  await ref.update({ status: "done", doneAt: FieldValue.serverTimestamp(), donePlayer: name });
+  commandsCache.delete(gameId);
+  return { id, done: true, already: false };
 }
 
 // --- Counters (e.g. beers tapped), summed per period ---------------------------------------------
@@ -388,5 +402,6 @@ module.exports = {
   submitScore,
   createTicket,
   commandsRef,
-  getCommands
+  getCommands,
+  markCommandDone
 };

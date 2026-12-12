@@ -14,7 +14,7 @@ const games = {
     sheetId: process.env.TL_SHEET_ID || "1qh8yL1pgwBEGJ10cJZvfYOJhZKdeCrc5f9pkJ31nYy4",
     ticketsRange: "tickets!A2:J",
     // Remote commands (dashboard -> game). Replaces row 2 of the "Commands" sheet for new builds.
-    commands: { actions: ["SendMessage", "GiveGold", "Puke", "Reservation"] },
+    commands: { actions: ["SendMessage", "GiveGold", "Puke", "Reservation", "SetTapped"] },
     // Counters summed per day/week/month/all time (Vienna time). Steam sign-in required to add.
     // maxPerMinute: plausibility limit; more is cut off and recorded in counterFlags.
     counters: {
