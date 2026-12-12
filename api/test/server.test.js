@@ -18,6 +18,11 @@ store.getLeaderboardStats = async (g, b) => { calls.push(["stats", g, b]); if (b
 store.submitScore = async (g, b, board, s) => { calls.push(["score", g, b, s]); return { best: s.score, improved: true, rank: 1 }; };
 store.createTicket = async (g, t) => { calls.push(["ticket", g, t]); return { id: "api_x", duplicate: false }; };
 store.getCommands = async (g, o) => { calls.push(["commands", g, o]); return { commands: [{ id: "c1", action: "GiveGold", param: "50", createdAt: null }], serverTime: "t" }; };
+store.markCommandDone = async (g, id, o) => {
+  calls.push(["done", g, id, o]);
+  if (id === "missing") throw new store.ApiError(404, "Unknown command.");
+  return { id, done: true, already: false };
+};
 const config = require("../src/config");
 config.games["tavern-legends"].scoreRequiresSteam = false; // most tests post by name
 store.addToCounter = async (g, c, counter, a) => { calls.push(["counter", g, c, a]); return { accepted: Math.min(a.amount, 60), flagged: a.amount > 60, total: 5, periods: { day: 5, week: 5, month: 5 } }; };
@@ -241,4 +246,19 @@ test("counter value read by steamId", async () => {
   res = await fetch(base + "/v1/games/werewolf-hunter/counters/killedwerewolves/value?steamId=76561190000000001");
   assert.strictEqual(res.status, 200);
   assert.deepStrictEqual(await res.json(), { counterId: "killedwerewolves", value: 7, rank: 2, exists: true });
+});
+
+test("command done needs the game key and passes id and player", async () => {
+  let res = await post("/v1/games/tavern-legends/commands/c1/done", { player: "Bob" }, "wrong");
+  assert.strictEqual(res.status, 401);
+  res = await post("/v1/games/werewolf-hunter/commands/c1/done", { player: "Bob" }, "wh-key");
+  assert.strictEqual(res.status, 404);
+  res = await post("/v1/games/tavern-legends/commands/c1/done", { player: "Bob" });
+  assert.strictEqual(res.status, 200);
+  assert.deepStrictEqual(calls.at(-1), ["done", "tavern-legends", "c1", { player: "Bob" }]);
+  assert.strictEqual((await res.json()).done, true);
+  res = await post("/v1/games/tavern-legends/commands/missing/done", { player: "Bob" });
+  assert.strictEqual(res.status, 404);
+  res = await post("/v1/games/tavern-legends/commands/a%2Fb/done", { player: "Bob" });
+  assert.strictEqual(res.status, 404);
 });

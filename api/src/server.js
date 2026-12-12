@@ -209,6 +209,14 @@ async function getCommands(req, res, url, gameId) {
   send(res, 200, await store.getCommands(gameId, { player }));
 }
 
+async function postCommandDone(req, res, gameId, commandId) {
+  requireGameKey(req, gameId);
+  if (!config.games[gameId].commands) throw new store.ApiError(404, "No remote commands for this game.");
+  const body = await readJson(req);
+  const player = text(body.player, 64, "player");
+  send(res, 200, await store.markCommandDone(gameId, commandId, { player }));
+}
+
 async function postSync(req, res) {
   await requireSyncCaller(req);
   const { syncAll } = require("./sync");
@@ -295,6 +303,7 @@ const LEADERBOARD = /^\/v1\/games\/([a-z0-9-]+)\/leaderboards\/([a-z0-9-]+)$/;
 const SCORES = /^\/v1\/games\/([a-z0-9-]+)\/leaderboards\/([a-z0-9-]+)\/scores$/;
 const TICKETS = /^\/v1\/games\/([a-z0-9-]+)\/tickets$/;
 const COMMANDS = /^\/v1\/games\/([a-z0-9-]+)\/commands$/;
+const COMMAND_DONE = /^\/v1\/games\/([a-z0-9-]+)\/commands\/([A-Za-z0-9_-]{1,64})\/done$/;
 const COUNTER_ADD = /^\/v1\/games\/([a-z0-9-]+)\/counters\/([a-z0-9-]+)\/add$/;
 const COUNTER_SET = /^\/v1\/games\/([a-z0-9-]+)\/counters\/([a-z0-9-]+)\/set$/;
 const COUNTER_VALUE = /^\/v1\/games\/([a-z0-9-]+)\/counters\/([a-z0-9-]+)\/value$/;
@@ -315,6 +324,7 @@ async function route(req, res) {
   if (req.method === "POST" && (m = SCORES.exec(path))) return postScore(req, res, m[1], m[2]);
   if (req.method === "POST" && (m = TICKETS.exec(path))) return postTicket(req, res, m[1]);
   if (req.method === "GET" && (m = COMMANDS.exec(path))) return getCommands(req, res, url, m[1]);
+  if (req.method === "POST" && (m = COMMAND_DONE.exec(path))) return postCommandDone(req, res, m[1], m[2]);
   if (req.method === "POST" && (m = COUNTER_ADD.exec(path))) return postCounterAdd(req, res, m[1], m[2]);
   if (req.method === "POST" && (m = COUNTER_SET.exec(path))) return postCounterSet(req, res, m[1], m[2]);
   if (req.method === "GET" && (m = COUNTER_VALUE.exec(path))) return getCounterValue(req, res, url, m[1], m[2]);
